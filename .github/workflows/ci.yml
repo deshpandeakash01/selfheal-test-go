@@ -1,0 +1,43 @@
+# CI for the Go self-heal test repository.
+# Goes in .github/workflows/ci.yml. The workflow name must stay "CI": the
+# Self-heal workflow listens for it. It runs on every push to every branch,
+# so the agent's fix branches are checked the same way.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  # Use exactly the Go installed by setup-go; never download another.
+  GOTOOLCHAIN: local
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+      - name: Vet
+        run: go vet ./...
+      - name: Formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "These files are not gofmt-formatted:"; gofmt -d .
+            exit 1
+          fi
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+      - name: Run tests
+        run: go test ./...
