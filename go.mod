@@ -1,3 +1,3 @@
 module example.com/selfhealtest
 
-go 1.99
+go 1.24
