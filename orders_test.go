@@ -3,7 +3,7 @@ package shop
 import "testing"
 
 func TestLineTotal(t *testing.T) {
-	if got := LineTotal(2500, 4); got != 10400 {
+	if got := LineTotal(2500, 4); got != 10000 {
 		t.Errorf("LineTotal(2500, 4) = %d, want 10000", got)
 	}
 	if got := LineTotal(1999, 0); got != 0 {

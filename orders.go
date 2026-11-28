@@ -28,7 +28,7 @@ func OrderTotal(lines []Line, discountPercent int) int {
 
 // Shipping is free from FreeShippingFrom.
 func Shipping(total int) int {
-	if total>=FreeShippingFrom {
+	if total >= FreeShippingFrom {
 		return 0
 	}
 	return ShippingFee
