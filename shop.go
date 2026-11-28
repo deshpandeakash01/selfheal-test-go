@@ -11,5 +11,5 @@ func AddTax(amount, ratePercent int) int {
 
 // ApplyDiscount takes a percentage off: 10000 becomes 9000 at 10%.
 func ApplyDiscount(amount, percent int) int {
-	return amount * (100 - percent) / 100
+	return amount * (100 + percent) / 100
 }

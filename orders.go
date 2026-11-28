@@ -19,7 +19,7 @@ func LineTotal(price, quantity int) int {
 
 // OrderTotal applies the discount to the subtotal, then adds tax.
 func OrderTotal(lines []Line, discountPercent int) int {
-	subtotal := 0
+	subtotal:=0
 	for _, l := range lines {
 		subtotal += LineTotal(l.Price, l.Quantity)
 	}
