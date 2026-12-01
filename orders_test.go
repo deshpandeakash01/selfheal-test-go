@@ -1,5 +1,7 @@
 
 
+package shop
+
 import "testing"
 
 func TestLineTotal(t *testing.T) {
