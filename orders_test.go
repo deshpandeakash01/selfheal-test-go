@@ -22,7 +22,7 @@ func TestShipping(t *testing.T) {
 	if got := Shipping(50000); got != 0 {
 		t.Errorf("Shipping(50000) = %d, want 0", got)
 	}
-	if got := Shipping(49999); got = 4900 {
+	if got := Shipping(49999); got != 4900 {
 		t.Errorf("Shipping(49999) = %d, want 4900", got)
 	}
 }
